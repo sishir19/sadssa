@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Biomechanics & Kinesiology | Companion Website</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            700: '#102A43',
+                            800: '#0F2942',
+                            900: '#0B1E31',
+                        },
+                        teal: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-1 {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- TOP HEADER -->
+    <header class="bg-navy-800 text-white border-b border-navy-700 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Left Header: Toggle & Title -->
+            <div class="flex items-center gap-3">
+                <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-navy-700 text-slate-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateToHome()">
+                    <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center font-heading font-bold text-white shadow-inner">
+                        ABK
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-base sm:text-lg leading-tight tracking-tight text-white line-clamp-1">
+                            Applied Biomechanics & Kinesiology
+                        </h1>
+                        <p class="text-xs text-teal-300 font-medium hidden sm:block">Sports, Exercise & Rehabilitation Companion</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-md relative hidden md:block">
+                <div class="relative">
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Search chapters, topics, videos, tools..." class="w-full bg-navy-900 text-slate-200 text-sm pl-10 pr-4 py-2 rounded-lg border border-navy-700 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 placeholder-slate-400 transition-all">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <!-- Search Results Dropdown -->
+                <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-lg shadow-xl border border-slate-200 max-h-96 overflow-y-auto z-50 text-slate-800 py-2">
+                </div>
+            </div>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center gap-2">
+                <button onclick="navigateToHome()" class="text-xs font-semibold px-3 py-2 rounded-md bg-teal-700 hover:bg-teal-600 text-white transition-colors flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Home</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE SEARCH BANNER -->
+    <div class="md:hidden bg-navy-900 p-3 border-b border-navy-700">
+        <div class="relative">
+            <input type="text" oninput="handleSearch(this.value)" placeholder="Search chapters, videos, tools..." class="w-full bg-navy-800 text-slate-200 text-sm pl-9 pr-4 py-2 rounded-lg border border-navy-700 focus:outline-none focus:border-teal-500 placeholder-slate-400">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- COLLAPSIBLE SIDEBAR -->
+        <aside id="sidebar" class="w-80 bg-white border-r border-slate-200 flex-shrink-0 flex flex-col transition-all duration-300 z-30 absolute inset-y-0 left-0 md:relative transform -translate-x-full md:translate-x-0 shadow-lg md:shadow-none">
+            <!-- Sidebar Header -->
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Table of Contents</span>
+                <span id="completion-counter" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">21 Chapters</span>
+            </div>
+
+            <!-- Sidebar Navigation List -->
+            <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-3">
+                <!-- Javascript populates navigation sections & chapters -->
+            </nav>
+        </aside>
+
+        <!-- BACKDROP FOR MOBILE SIDEBAR -->
+        <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-20 hidden md:hidden"></div>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 flex flex-col justify-between">
+            <div>
+                <!-- BREADCRUMB & NAVIGATION BAR -->
+                <div id="breadcrumb-bar" class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3 flex items-center justify-between text-xs text-slate-500 sticky top-0 z-10 shadow-xs">
+                    <div class="flex items-center gap-2 overflow-x-auto py-1" id="breadcrumbs">
+                        <span class="font-medium text-slate-700 hover:text-teal-700 cursor-pointer" onclick="navigateToHome()">Home</span>
+                        <span>/</span>
+                        <span id="bc-section" class="font-medium text-slate-600">Section 1</span>
+                        <span>/</span>
+                        <span id="bc-chapter" class="font-semibold text-teal-700">Chapter 1</span>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <button id="btn-prev-chap" onclick="navigateChapter(-1)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                            &larr; Prev
+                        </button>
+                        <button id="btn-next-chap" onclick="navigateChapter(1)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                            Next &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC CONTENT HOLDER -->
+                <div id="main-content" class="max-w-6xl mx-auto p-4 sm:p-8">
+                    <!-- Home view or Chapter view rendered here dynamically -->
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="bg-navy-900 text-slate-400 py-8 px-4 sm:px-8 border-t border-navy-800 mt-12 text-sm">
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="font-heading font-bold text-white text-base">Applied Biomechanics and Kinesiology</p>
+                        <p class="text-xs text-slate-400 mt-1">Academic Textbook Companion Web Application</p>
+                    </div>
+                    <div class="text-xs text-center md:text-right text-slate-400">
+                        <p>&copy; Applied Biomechanics & Kinesiology Project. All rights reserved.</p>
+                        <p class="mt-1">Designed for educators, sports scientists, physiotherapists & students.</p>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- VIDEO MODAL PLAYER -->
+    <div id="video-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl w-full max-w-4xl flex flex-col">
+            <div class="p-4 bg-navy-800 text-white flex items-center justify-between">
+                <h3 id="modal-video-title" class="font-heading font-semibold text-sm sm:text-base line-clamp-1">Video Player</h3>
+                <button onclick="closeVideoModal()" class="p-1 rounded-lg hover:bg-navy-700 text-slate-300 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="relative aspect-video bg-black">
+                <iframe id="modal-iframe" class="w-full h-full" src="" title="YouTube Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="p-3 bg-slate-50 text-right">
+                <button onclick="closeVideoModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-lg transition-colors">Close Player</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DATA & APP JAVASCRIPT -->
+    <script>
+        // --------------------------------------------------------------------
+        // AUTHOR DATA
+        // --------------------------------------------------------------------
+        const AUTHORS = [
+            {
+                name: "Dr. S. Viswanath",
+                role: "Professor & Head",
+                dept: "Department of Physical Education & Sports Science",
+                img: "https://lh3.googleusercontent.com/d/1si3HzhTYWShQOAsJXNj6ATUAtW7ftTBb=w500",
+                fallbackBg: "bg-teal-700"
+            },
+            {
+                name: "Dr. Saju Joseph",
+                role: "Senior Sports Scientist",
+                dept: "High Performance & Biomechanics Specialist",
+                img: "https://lh3.googleusercontent.com/d/1gj34JthMqwwX6QZGlWC-Ec0TDRI96DfO=w500",
+                fallbackBg: "bg-navy-700"
+            },
+            {
+                name: "Dr. R. Vinodhkumar",
+                role: "Associate Professor",
+                dept: "Department of Sports Biomechanics & Kinesiology",
+                img: "https://lh3.googleusercontent.com/d/1zo4aYZefca4xlji_2TjfcqTk-34R7z1p=w500",
+                fallbackBg: "bg-slate-700"
+            }
+        ];
+
+        // --------------------------------------------------------------------
+        // SVG BANNER GENERATORS FOR TRY IT YOURSELF! SIMULATORS
+        // --------------------------------------------------------------------
+        function getSvgIcon(type) {
+            const icons = {
+                lorenz3d: `<svg class="w-full h-full text-teal-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 10,30 Q 25,5 50,30 T 90,30 M 10,30 Q 30,55 50,30 T 90,30" opacity="0.8"/><circle cx="50" cy="30" r="4" fill="#0F766E"/></svg>`,
+                phetProjectile: `<svg class="w-full h-full text-amber-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 10,50 Q 50,5 90,50" stroke-dasharray="4 2"/><circle cx="50" cy="27" r="5" fill="#D97706"/><line x1="10" y1="50" x2="90" y2="50" stroke="#78350F" stroke-width="3"/></svg>`,
+                projectile: `<svg class="w-full h-full text-indigo-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 15,45 Q 45,10 85,45"/><path d="M 45,10 L 55,20 M 45,10 L 35,20" stroke-width="1.5"/><line x1="15" y1="45" x2="45" y2="45" stroke-dasharray="2 2"/></svg>`,
+                phetForces: `<svg class="w-full h-full text-blue-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="35" y="20" width="30" height="25" rx="3" fill="#3B82F6" fill-opacity="0.2"/><path d="M 10,32.5 L 35,32.5 M 65,32.5 L 90,32.5" stroke-width="3"/><path d="M 82,25 L 90,32.5 L 82,40" fill="#2563EB"/></svg>`,
+                vector: `<svg class="w-full h-full text-emerald-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="15" y1="45" x2="70" y2="15"/><line x1="70" y1="15" x2="90" y2="45"/><line x1="15" y1="45" x2="90" y2="45" stroke-dasharray="3 3"/><polygon points="70,15 62,22 66,27" fill="#059669"/></svg>`,
+                biomech2d: `<svg class="w-full h-full text-purple-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="15" r="7"/><line x1="50" y1="22" x2="50" y2="40"/><line x1="50" y1="40" x2="35" y2="55"/><line x1="50" y1="40" x2="65" y2="55"/><line x1="50" y1="28" x2="30" y2="20"/><line x1="50" y1="28" x2="70" y2="35"/></svg>`,
+                quizPlanes: `<svg class="w-full h-full text-rose-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="25" y="10" width="50" height="40" rx="4" fill="#FFE4E6"/><line x1="35" y1="22" x2="65" y2="22"/><line x1="35" y1="32" x2="55" y2="32"/><circle cx="63" cy="32" r="3" fill="#E11D48"/></svg>`,
+                purposePlanes: `<svg class="w-full h-full text-cyan-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="50" cy="30" rx="30" ry="18"/><line x1="50" y1="5" x2="50" y2="55" stroke-dasharray="3 2"/><line x1="10" y1="30" x2="90" y2="30" stroke-dasharray="3 2"/></svg>`,
+                planes3d: `<svg class="w-full h-full text-sky-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><polygon points="30,15 70,10 80,45 40,50" fill="#E0F2FE" opacity="0.7"/><line x1="55" y1="5" x2="55" y2="55" stroke="#0284C7" stroke-width="2"/></svg>`,
+                osteonViewer: `<svg class="w-full h-full text-amber-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="30" r="22"/><circle cx="50" cy="30" r="14"/><circle cx="50" cy="30" r="6" fill="#78350F"/></svg>`,
+                skeleton3d: `<svg class="w-full h-full text-slate-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="12" r="6"/><line x1="50" y1="18" x2="50" y2="38"/><path d="M 40,24 L 60,24 M 42,30 L 58,30 M 44,36 L 56,36"/><line x1="50" y1="38" x2="42" y2="54"/><line x1="50" y1="38" x2="58" y2="54"/></svg>`,
+                skeletonLabel: `<svg class="w-full h-full text-teal-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="15" y="15" width="25" height="30" rx="2"/><line x1="40" y1="20" x2="65" y2="20" stroke-dasharray="2 2"/><rect x="65" y="14" x2="90" y2="26" rx="2" fill="#CCFBF1"/></svg>`,
+                boneStress: `<svg class="w-full h-full text-orange-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="25" width="60" height="10" rx="5" fill="#FFEDD5"/><path d="M 50,10 L 50,25" stroke="#EA580C" stroke-width="3"/><polygon points="50,25 45,18 55,18" fill="#EA580C"/></svg>`,
+                muscleLabel: `<svg class="w-full h-full text-red-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 20,30 Q 50,10 80,30 Q 50,50 20,30 Z" fill="#FEE2E2"/><line x1="20" y1="30" x2="80" y2="30" stroke="#DC2626" stroke-dasharray="3 2"/></svg>`,
+                muscle3d: `<svg class="w-full h-full text-rose-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 25,20 Q 50,5 75,20 Q 90,35 75,50 Q 50,60 25,50 Q 10,35 25,20 Z" fill="#FECDD3"/></svg>`,
+                sarcomereMatch: `<svg class="w-full h-full text-pink-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><line x1="20" y1="10" x2="20" y2="50" stroke="#DB2777" stroke-width="3"/><line x1="80" y1="10" x2="80" y2="50" stroke="#DB2777" stroke-width="3"/><line x1="20" y1="25" x2="55" y2="25"/><line x1="80" y1="35" x2="45" y2="35"/></svg>`,
+                sarcomereForce: `<svg class="w-full h-full text-violet-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 15,45 Q 35,45 45,15 Q 65,15 85,45"/><line x1="10" y1="45" x2="90" y2="45" stroke="#4C1D95"/></svg>`,
+                synovialJoint: `<svg class="w-full h-full text-blue-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 30,15 C 45,15 45,30 30,45"/><path d="M 70,15 C 55,15 55,30 70,45"/><ellipse cx="50" cy="30" rx="8" ry="14" fill="#DBEAFE"/></svg>`,
+                jointRom: `<svg class="w-full h-full text-cyan-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 50,50 L 80,20 M 50,50 L 20,20"/><path d="M 30,30 A 25 25 0 0 1 70 30" stroke-dasharray="3 2" fill="none"/></svg>`,
+                torqueLever: `<svg class="w-full h-full text-amber-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><polygon points="50,40 40,55 60,55" fill="#D97706"/><line x1="15" y1="40" x2="85" y2="40" stroke="#78350F" stroke-width="4"/><circle cx="25" cy="30" r="8" fill="#F59E0B"/></svg>`,
+                rotationTurntable: `<svg class="w-full h-full text-emerald-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="30" r="22" stroke-dasharray="4 2"/><circle cx="50" cy="30" r="4" fill="#047857"/><path d="M 65,18 L 72,25 L 63,28" fill="#047857"/></svg>`,
+                leverClass: `<svg class="w-full h-full text-yellow-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="35" x2="90" y2="35" stroke-width="3"/><polygon points="30,35 22,48 38,48" fill="#B45309"/><path d="M 80,15 L 80,35" stroke="#B45309" stroke-width="3"/></svg>`,
+                kneeMoment: `<svg class="w-full h-full text-teal-800" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="45" cy="30" r="10"/><line x1="45" y1="30" x2="80" y2="15" stroke-width="3"/><line x1="45" y1="30" x2="30" y2="50" stroke-dasharray="2 2"/></svg>`,
+                comStability: `<svg class="w-full h-full text-indigo-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="30" cy="30" r="10" fill="#E0E7FF"/><circle cx="70" cy="30" r="16" fill="#EEF2FF"/><line x1="30" y1="30" x2="70" y2="30" stroke="#4338CA" stroke-dasharray="2 2"/></svg>`,
+                comBalance: `<svg class="w-full h-full text-blue-800" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><line x1="20" y1="50" x2="80" y2="50" stroke-width="4"/><circle cx="50" cy="25" r="8" fill="#1E40AF"/><line x1="50" y1="25" x2="50" y2="50" stroke-dasharray="2 2"/></svg>`,
+                frictionLab: `<svg class="w-full h-full text-slate-700" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="30" y="25" width="40" height="20" fill="#E2E8F0"/><path d="M 10,45 L 90,45" stroke-width="3"/><path d="M 30,45 Q 35,42 40,45 T 50,45 T 60,45 T 70,45" stroke="#D97706"/></svg>`,
+                plantarPressure: `<svg class="w-full h-full text-rose-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 35,15 C 50,10 65,20 60,35 C 55,45 60,50 50,55 C 40,55 35,40 35,15 Z" fill="#FFE4E6"/><circle cx="48" cy="24" r="6" fill="#E11D48"/></svg>`,
+                fluidFlow: `<svg class="w-full h-full text-cyan-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M 10,15 Q 50,30 90,15 M 10,30 Q 50,45 90,30 M 10,45 Q 50,60 90,45" opacity="0.8"/></svg>`,
+                buoyancyTank: `<svg class="w-full h-full text-sky-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="60" height="35" rx="3" fill="#BAE6FD" fill-opacity="0.5"/><rect x="42" y="28" width="16" height="16" fill="#0284C7"/><path d="M 50,15 L 50,28" stroke="#0284C7" stroke-width="2"/></svg>`,
+                fluidDrag: `<svg class="w-full h-full text-teal-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="35" cy="30" r="10" fill="#CCFBF1"/><path d="M 45,20 C 65,20 85,30 85,30 C 85,30 65,40 45,40" stroke="#0F766E" stroke-dasharray="2 2"/></svg>`,
+                kinovea2d: `<svg class="w-full h-full text-emerald-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="10" width="70" height="40" rx="4" fill="#ECFDF5"/><circle cx="40" cy="30" r="3" fill="#059669"/><circle cx="60" cy="20" r="3" fill="#059669"/><line x1="40" y1="30" x2="60" y2="20" stroke="#059669" stroke-width="2"/></svg>`,
+                trackerPlot: `<svg class="w-full h-full text-blue-600" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="10" width="70" height="40" rx="3" fill="#EFF6FF"/><path d="M 25,40 L 40,25 L 55,32 L 75,15" stroke="#2563EB" stroke-width="2.5"/><circle cx="75" cy="15" r="3" fill="#1D4ED8"/></svg>`
+            };
+            return icons[type] || icons.biomech2d;
+        }
+
+        // --------------------------------------------------------------------
+        // COMPLETE BOOK DATA (CHAPTERS 1 TO 21 ACROSS 5 SECTIONS)
+        // --------------------------------------------------------------------
+        const SECTIONS = [
+            {
+                id: 1,
+                title: "Section 1: Foundations of Biomechanics & Kinesiology",
+                chapters: [
+                    {
+                        id: 1,
+                        title: "Chapter 1: Introduction to Biomechanics",
+                        desc: "Overview of statics, dynamics, kinematics, kinetics, and the constraints-led approach to movement.",
+                        videos: [
+                            { id: "GkC5q6mcohk", title: "Biomechanics Lecture 1: Intro — Rehab Science", channel: "Rehab Science" },
+                            { id: "fCqKhggM120", title: "Biomechanics | Introduction | Prof. Varadhan | NPTEL", channel: "IIT Madras NPTEL" },
+                            { id: "KT_EebpUqbw", title: "Introduction to Statics and Dynamics in Biomechanics", channel: "UCSD" },
+                            { id: "4Ntexwf2XQM", title: "Movement Sciences Explained: Kinetics and Kinematics", channel: "Bertec" },
+                            { id: "WoJyS7Nww38", title: "Difference between Kinematics & Kinetics", channel: "Scholar's Mantra" },
+                            { id: "50ku476rQIM", title: "Statics, Dynamics, Kinetics and Kinematics", channel: "The Prudent Engineer" },
+                            { id: "BEufAOzEY5M", title: "The Constraint Led Approach and Ecological Dynamics", channel: "SPKN" },
+                            { id: "I4P2n2gCeQ4", title: "What is the Constraints-Led Approach to Coaching?", channel: "Australian Sports Commission" }
+                        ],
+                        webResources: [
+                            { title: "Biomechanics Overview — Physiopedia", url: "https://www.physio-pedia.com/Biomechanics", desc: "Comprehensive portal introducing fundamental biomechanical terminology and clinical principles." },
+                            { title: "Introduction to Human Biomechanics & External Forces", url: "https://www.physio-pedia.com/Introduction_to_Human_Biomechanics_-_External_Forces", desc: "Detailed guide covering force vectors, ground reaction, and gravity in biomechanics." },
+                            { title: "Sports Biomechanics and Kinesiology — Topend Sports", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Applied sports science guides explaining mechanical principles in athletic events." },
+                            { title: "Biomechanics in Sport — TeachPE", url: "https://www.teachpe.com/biomechanics", desc: "Clear breakdowns of speed, velocity, acceleration, and force application in physical education." },
+                            { title: "Biomechanics Principles & Interventions — BrianMac", url: "https://www.brianmac.co.uk/biomechanics.htm", desc: "Sports coaching resource detailing mechanical laws and performance optimization." },
+                            { title: "AIS: Constraints-Led Approach Framework", url: "https://www.ausport.gov.au/coaching/community/coaching-principles/constraints-led-approach", desc: "Official Australian Institute of Sport resource on task, environmental, and organismic constraints." }
+                        ],
+                        tryIt: [
+                            { title: "Lorenz Attractor 3D Chaotic System Simulator", url: "https://www.mysimulator.uk/chaos/lorenz-3d/", svgType: "lorenz3d", desc: "Explore non-linear chaotic dynamics and phase space trajectories." },
+                            { title: "PhET Projectile Motion Simulation", url: "https://phet.colorado.edu/en/simulations/projectile-motion", svgType: "phetProjectile", desc: "Interactive lab testing launch angle, initial speed, mass, and air resistance." },
+                            { title: "Omni Calculator: Projectile Motion & Release Angle", url: "https://www.omnicalculator.com/physics/projectile-motion", svgType: "projectile", desc: "Calculate flight time, maximum height, and horizontal range." },
+                            { title: "PhET Forces and Motion: Basics", url: "https://phet.colorado.edu/en/simulations/forces-and-motion-basics", svgType: "phetForces", desc: "Simulate net force, friction, acceleration, and Newton's laws." },
+                            { title: "PhET Vector Addition Simulator", url: "https://phet.colorado.edu/en/simulations/vector-addition", svgType: "vector", desc: "Graphically add force and velocity vectors in 2D space." },
+                            { title: "MySimulator 2D Biomechanics Simulator", url: "https://www.mysimulator.uk/physics/biomechanics-simulator/", svgType: "biomech2d", desc: "2D linkage simulation for multi-segment human kinetic chains." }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: "Chapter 2: Kinesiology & Planes of Motion",
+                        desc: "Anatomical position, cardinal planes (sagittal, frontal, transverse), axes of rotation, and joint movements.",
+                        videos: [
+                            { id: "yq8cE-EDtuE", title: "Anatomical Planes & Axes Explained", channel: "Physiotutors" },
+                            { id: "r0pVf60fTIA", title: "Planes of Movement (3D Animation)", channel: "Muscle & Motion" },
+                            { id: "ctdjknHmO08", title: "Planes of Motion and Axes of Rotation (Made Easy)", channel: "Memorize Medical" },
+                            { id: "B1eG9DyYK9E", title: "What are the Planes of Motion? Exercise Examples", channel: "The Movement System" },
+                            { id: "0EjklfLrEW8", title: "Body Planes and Sections: Frontal, Sagittal, Oblique", channel: "RegisteredNurseRN" }
+                        ],
+                        webResources: [
+                            { title: "9.5 Types of Body Movements — OpenStax Anatomy", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements", desc: "Textbook reference on flexion, extension, abduction, adduction, and rotation." },
+                            { title: "Anatomical Planes and Axes of Movement — Human Kinetics", url: "https://us.humankinetics.com/blogs/excerpt/anatomical-planes-and-axes-of-movement", desc: "Excerpt detailing multi-planar athletic movements and rotational axes." },
+                            { title: "Kinematic Variables: Planes & Joint Motion — Physiopedia", url: "https://www.physio-pedia.com/Introduction_to_Human_Biomechanics_-_External_Forces", desc: "Clinical guide linking joint degrees of freedom to functional movement." },
+                            { title: "Interactive 3D Anatomy Learning Modules", url: "https://www.anatomylearning.com", desc: "Web3D interactive anatomy atlas for viewing planes and body slices." },
+                            { title: "TeachMeAnatomy: Terminology & Planes", url: "https://teachmeanatomy.info", desc: "Illustrated overview of anatomical directions, planes, and terminology." }
+                        ],
+                        tryIt: [
+                            { title: "Wordwall: Planes of Motion Interactive Quiz", url: "https://wordwall.net/resource/123146681/anatomical-terminology-and-planes-of-motion-quiz", svgType: "quizPlanes", desc: "Test your understanding of sagittal, frontal, and transverse actions." },
+                            { title: "PurposeGames: Planes & Directions Challenge", url: "https://www.purposegames.com/game/anatomical-terminology-of-planes-directions", svgType: "purposePlanes", desc: "Speed quiz matching anatomical direction terms on 3D models." },
+                            { title: "PurposeGames: Types of Joints and Bones", url: "https://www.purposegames.com/game/types-of-joints-and-bones", svgType: "planes3d", desc: "Identify joint structures and their respective planes of movement." }
+                        ]
+                    },
+                    {
+                        id: 3,
+                        title: "Chapter 3: Skeletal System",
+                        desc: "Bone histology, osteon structure, axial/appendicular skeleton, and mechanical responses to stress.",
+                        videos: [
+                            { id: "2vESqp8mL5I", title: "Bones: Structure and Types", channel: "Professor Dave Explains" },
+                            { id: "nW5KO7YHt00", title: "Osteon Anatomy & Compact Bone Structure", channel: "Human Anatomy Brad" },
+                            { id: "V6IRrvCUNU8", title: "Structure of Bone Tissue: Components of Bones", channel: "Whats Up Dude" },
+                            { id: "pdziuIh45Gg", title: "Bone Biology: Compact Bone vs Spongy Bone", channel: "5MinuteSchool" },
+                            { id: "rDGqkMHPDqE", title: "The Skeletal System: Crash Course Anatomy #19", channel: "CrashCourse" },
+                            { id: "nOAJliciC-I", title: "Axial and Appendicular Skeleton Features", channel: "BlueLink Anatomy" }
+                        ],
+                        webResources: [
+                            { title: "Bone Structure & Composition — Physiopedia", url: "https://www.physio-pedia.com/Bone", desc: "In-depth review of bone remodelling, Wolff's law, and viscoelastic properties." },
+                            { title: "Interactive Guide to the Skeletal System — Innerbody", url: "https://www.innerbody.com/image/skelfov.html", desc: "Interactive 3D model of bone landmarks and joint articulations." },
+                            { title: "OpenStax Anatomy: Skeletal System & Movements", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements", desc: "Open textbook chapter on bone functional morphology." },
+                            { title: "eSkeletons: Comparative Bone Atlas — Univ. of Texas", url: "https://www.eskeletons.org", desc: "High-resolution anatomical bone atlas with 3D comparative viewer." },
+                            { title: "Zygote Body: 3D Musculoskeletal Atlas", url: "https://www.zygotebody.com", desc: "Web-based 3D skeletal layered anatomy visualizer." }
+                        ],
+                        tryIt: [
+                            { title: "ASU Ask A Biologist: Bone Anatomy Viewer Game", url: "https://askabiologist.asu.edu/games-sims/bone-viewer-game/play.html", svgType: "osteonViewer", desc: "Explore internal bone micro-structure and Haversian systems." },
+                            { title: "ASU Ask A Biologist: Skeleton Viewer Game", url: "https://askabiologist.asu.edu/games-sims/skeleton-viewer-game/play.html", svgType: "skeleton3d", desc: "Interactive game for identifying skeletal bones and joint locations." },
+                            { title: "Wordwall: Skeletal System Labeling Activity", url: "https://wordwall.net/resource/100340770/skeletal-system-6to", svgType: "skeletonLabel", desc: "Drag-and-drop identification of human skeletal structures." },
+                            { title: "Innerbody 3D Skeletal System Explorer", url: "https://www.innerbody.com/image/skelfov.html", svgType: "boneStress", desc: "3D exploration of appendicular bone load bearing areas." }
+                        ]
+                    },
+                    {
+                        id: 4,
+                        title: "Chapter 4: Muscular System",
+                        desc: "Skeletal muscle architecture, contraction types (isometric, concentric, eccentric), sliding filament theory, and length-tension relationship.",
+                        videos: [
+                            { id: "0_NbCsPGDhk", title: "Types of Muscle Contraction | Concentric, Eccentric", channel: "Physiotopics" },
+                            { id: "gCyNj-Upbe4", title: "Easiest Way to Remember Contraction Types", channel: "Corporis" },
+                            { id: "bAQABuMxHec", title: "Type of Muscle Contraction (3D Animation)", channel: "Muscle & Motion" },
+                            { id: "USly87LMuo8", title: "Isometric, Concentric, Eccentric Explained", channel: "A Physio Named Jonah" },
+                            { id: "T00U5lMWAWQ", title: "Types of Muscle Contraction: Isotonic, Concentric", channel: "TeachPE" },
+                            { id: "iXep7JIBars", title: "Muscle Contractions Simplified", channel: "Axiom Academy" }
+                        ],
+                        webResources: [
+                            { title: "Muscle Biomechanics & Elastic Components — Physiopedia", url: "https://www.physio-pedia.com/Muscle_Biomechanics", desc: "Analysis of active/passive length-tension curves and force-velocity mechanics." },
+                            { title: "10.2 Skeletal Muscle Contraction — OpenStax", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle", desc: "Detailed breakdown of excitation-contraction coupling and sarcomere shortening." },
+                            { title: "Muscle Activity During Gait — Physiopedia", url: "https://www.physio-pedia.com/Muscle_Activity_During_Gait", desc: "Clinical EMG timings for concentric and eccentric muscle actions in locomotion." },
+                            { title: "Interactive Muscular System — Innerbody Research", url: "https://www.innerbody.com/image/musfov.html", desc: "3D visual atlas of human muscle groups, origins, and insertions." },
+                            { title: "GetBodySmart: Animated Muscular Physiology", url: "https://www.getbodysmart.com", desc: "Interactive animations explaining cross-bridge cycling and muscle actions." }
+                        ],
+                        tryIt: [
+                            { title: "Wordwall: Label Main Skeletal Muscles", url: "https://wordwall.net/resource/7617509/science/label-main-skeletal-muscles", svgType: "muscleLabel", desc: "Interactive quiz identifying major superficial muscle groups." },
+                            { title: "PurposeGames: The Muscular System Challenge", url: "https://www.purposegames.com/game/2f94bd2050", svgType: "muscle3d", desc: "Timed identification of human skeletal musculature." },
+                            { title: "Wordwall: Muscle Contraction Pathway Match-Up", url: "https://wordwall.net/resource/58452701/skeletal-muscle-contraction-pathway", svgType: "sarcomereMatch", desc: "Sequence the sliding filament excitation-contraction events." },
+                            { title: "Innerbody Interactive Muscular System Viewer", url: "https://www.innerbody.com/image/musfov.html", svgType: "sarcomereForce", desc: "3D tool mapping functional muscular actions and motor recruitment." }
+                        ]
+                    },
+                    {
+                        id: 5,
+                        title: "Chapter 5: Joint Mechanics & Arthrokinematics",
+                        desc: "Synovial joint classifications, osteokinematics vs arthrokinematics (roll, slide, spin), and convex-concave rules.",
+                        videos: [
+                            { id: "8hqyQIyenxA", title: "Joints: Structure and Types of Motion", channel: "Professor Dave Explains" },
+                            { id: "DLxYDoN634c", title: "Joints: Crash Course Anatomy & Physiology #20", channel: "CrashCourse" },
+                            { id: "tAJjXvumL7E", title: "Joint Movements Explained", channel: "Dr Matt & Dr Mike" },
+                            { id: "IvDONz7DyAo", title: "Joint Anatomy in 3.5 Minutes", channel: "Neural Academy" },
+                            { id: "yq8cE-EDtuE", title: "Anatomical Planes & Joint Axes", channel: "Physiotutors" }
+                        ],
+                        webResources: [
+                            { title: "Arthrokinematics: Roll, Slide & Spin — Physiopedia", url: "https://www.physio-pedia.com/Arthrokinematics", desc: "Essential guide to joint surface motion and convex-concave clinical rules." },
+                            { title: "9.4 Synovial Joints — OpenStax Anatomy", url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints", desc: "Structural classification, synovial fluid function, and ligament support." },
+                            { title: "Joint Classification & Degrees of Freedom — TeachMeAnatomy", url: "https://teachmeanatomy.info/the-basics/joints-basic/", desc: "Breakdown of fibrous, cartilaginous, and synovial joint mobility." }
+                        ],
+                        tryIt: [
+                            { title: "PurposeGames: Types of Joints & Bones Atlas", url: "https://www.purposegames.com/game/types-of-joints-and-bones", svgType: "synovialJoint", desc: "Interactive game matching joint categories to movement types." },
+                            { title: "AnatomyLearning 3D Joint Capsule Explorer", url: "https://www.anatomylearning.com", svgType: "jointRom", desc: "3D viewer showing joint range of motion and ligamentous constraints." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Section 2: Kinetics, Mechanical Forces & Analysis",
+                chapters: [
+                    {
+                        id: 6,
+                        title: "Chapter 6: Linear Kinetics & Levers",
+                        desc: "First, second, and third class levers in the human body, mechanical advantage, torque, and rotational moment arms.",
+                        videos: [
+                            { id: "zW6JXKTQ_M0", title: "Biomechanics and Levers in the Body", channel: "Visible Body" },
+                            { id: "wcKgXeYlEkc", title: "Muscle Levers: 1st, 2nd, 3rd Class Explained", channel: "The Movement System" },
+                            { id: "bSU0MWnKoo8", title: "Torque Concepts Applied to Human Levers", channel: "Dr. B OT" },
+                            { id: "XttrSLzlYYk", title: "Class I, II, III Levers Breakdown", channel: "Dr. Strong, PT, DPT" },
+                            { id: "NCZ1m8wiNqU", title: "Lever Classes of the Body (Easy Mnemonic)", channel: "Memorize Medical" },
+                            { id: "ywVZunm9reU", title: "Learn About Classes of Levers in the Body", channel: "PE Buddy" }
+                        ],
+                        webResources: [
+                            { title: "Musculoskeletal Lever Systems — Physiopedia", url: "https://www.physio-pedia.com/Introduction_to_Human_Biomechanics_-_External_Forces", desc: "Clinical examples of anatomical levers, effort arms, and mechanical advantage." },
+                            { title: "Levers in Musculoskeletal System — Pearson", url: "https://www.pearson.com/channels/physics/study-guides/levers-in-the-musculoskeletal-system-types-mechanics", desc: "Physics study guide mapping anatomical structures to simple machines." },
+                            { title: "Angular Motion, Levers & Moment of Inertia — TeachPE", url: "https://www.teachpe.com/biomechanics", desc: "Explains rotational mechanics, torque calculations, and limb acceleration." },
+                            { title: "Biomechanics of Levers in Sport — BrianMac", url: "https://www.brianmac.co.uk/biomechanics.htm", desc: "Coaching reference on optimizing lever arm length in athletics." },
+                            { title: "kneeMo: Knee Joint Moment Arm Interactive Modules", url: "https://www.kneemo.ca/", desc: "Interactive biomechanical models of patellofemoral and tibiofemoral moments." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Balancing Act (Torque & Lever Arm Lab)", url: "https://phet.colorado.edu/en/simulations/balancing-act", svgType: "torqueLever", desc: "Experiment with balance, rotational equilibrium, and torque calculation." },
+                            { title: "PhET Ladybug Revolution (Angular Kinematics)", url: "https://phet.colorado.edu/en/simulations/rotation", svgType: "rotationTurntable", desc: "Simulate angular velocity, centripetal acceleration, and rotational inertia." },
+                            { title: "PurposeGames: Types of Levers (Muscular)", url: "https://www.purposegames.com/game/types-of-levers-muscular", svgType: "leverClass", desc: "Match anatomical joint actions to 1st, 2nd, or 3rd class lever systems." },
+                            { title: "kneeMo: Interactive Knee Joint Moment Arm Explorer", url: "https://www.kneemo.ca/", svgType: "kneeMoment", desc: "Simulate patellar tendon moment arm variation across flexed angles." }
+                        ]
+                    },
+                    {
+                        id: 7,
+                        title: "Chapter 7: Gravity & Centre of Mass",
+                        desc: "Center of gravity (COG), center of mass (COM), base of support (BOS), line of gravity (LOG), and static/dynamic stability.",
+                        videos: [
+                            { id: "5s1gEi5wfLg", title: "Mastering Balance: Science of Center of Gravity", channel: "Muscle & Motion" },
+                            { id: "RkeVWysS8Ow", title: "Movement Science: Center of Mass & Center of Gravity", channel: "Bertec" },
+                            { id: "jsTzcbD3Qno", title: "Center of Mass and Center of Gravity Biomechanics", channel: "Movement Science" },
+                            { id: "zAnfs5Hf31k", title: "Importance of Centre of Gravity in Sports", channel: "Biomechanics Coach" },
+                            { id: "qJdU8TG_wRc", title: "Center of Gravity & Line of Gravity in Anatomy", channel: "Physical Education Study Hub" },
+                            { id: "JLES29AujuU", title: "Equilibrium: Centre of Gravity & Base of Support", channel: "PE Buddy" }
+                        ],
+                        webResources: [
+                            { title: "Centre of Gravity & Postural Stability — Physiopedia", url: "https://www.physio-pedia.com/Centre_of_Gravity", desc: "Clinical insights into sway, balance control, and postural stability limits." },
+                            { title: "Center of Gravity in Sports — Topend Sports", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Practical applications of COG manipulation in wrestling, athletics, and gymnastics." },
+                            { title: "Stability, Balance & Centre of Mass — TeachPE", url: "https://www.teachpe.com/biomechanics", desc: "Educational principles of static and dynamic equilibrium." },
+                            { title: "Centre of Gravity & Eccentric Forces — BrianMac", url: "https://www.brianmac.co.uk/biomechanics.htm", desc: "Analyzing rotational spin produced by forces applied off-center from the COM." },
+                            { title: "Body Segment Parameters & COM Calculation — Physiopedia", url: "https://www.physio-pedia.com/Muscle_Biomechanics", desc: "Dempster anthropometric segmental data for locating whole-body COM." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Gravity Force Lab", url: "https://phet.colorado.edu/en/simulations/gravity-force-lab", svgType: "comStability", desc: "Visualize gravitational attraction forces between objects of varying mass." },
+                            { title: "PhET Balancing Act: Center of Mass Mode", url: "https://phet.colorado.edu/en/simulations/balancing-act", svgType: "comBalance", desc: "Find center of mass for custom multi-mass beam configurations." }
+                        ]
+                    },
+                    {
+                        id: 8,
+                        title: "Chapter 8: Friction & Plantar Pressure",
+                        desc: "Static and kinetic friction, friction coefficient, pressure distribution (P=F/A), ground reaction forces, and footwear traction.",
+                        videos: [
+                            { id: "3EbUa5ZDybg", title: "Frictional Forces: Static and Kinetic", channel: "Professor Dave Explains" },
+                            { id: "cSSraxbKY54", title: "Static and Kinetic Friction Free Body Diagrams", channel: "Leah4sci" },
+                            { id: "VrJNAiawNlc", title: "Friction Force | Static & Kinetic Friction", channel: "Mad Garden Science" },
+                            { id: "Zi28R3Quvbk", title: "Coefficient of Friction in Sports", channel: "Physical Education" },
+                            { id: "HLhj8vRL8yI", title: "Static vs. Rolling Friction", channel: "Vyas Edification" },
+                            { id: "c_MPfiWpLP8", title: "Static Friction Examples in Physics", channel: "VCAN" }
+                        ],
+                        webResources: [
+                            { title: "Pressure & Load Distribution — Physiopedia", url: "https://www.physio-pedia.com/Muscle_Biomechanics", desc: "Plantar pressure mapping, contact area, and diabetic foot ulcer mechanics." },
+                            { title: "Friction & Free Body Diagrams — TeachPE", url: "https://www.teachpe.com/biomechanics", desc: "Forces acting at contact interfaces during athletic locomotion." },
+                            { title: "Ground Reaction Forces in Sports — Topend Sports", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Analyzing vertical and horizontal braking/propulsive force vectors." },
+                            { title: "Static vs. Kinetic Friction — Physics Classroom", url: "https://www.physicsclassroom.com/class/newtlaws/Lesson-2/Two-Body-Problems", desc: "Comprehensive tutorial on normal forces and friction equations." },
+                            { title: "Gait Stance Phase Plantar Loading — Physiopedia", url: "https://www.physio-pedia.com/Muscle_Activity_During_Gait", desc: "Pressure shifts from heel strike to foot flat and toe-off." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Forces and Motion: Friction Lab", url: "https://phet.colorado.edu/en/simulations/forces-and-motion-basics", svgType: "frictionLab", desc: "Adjust friction coefficients and observe impact on object acceleration." },
+                            { title: "PhET Under Pressure (Force, Area & Pressure)", url: "https://phet.colorado.edu/en/simulations/under-pressure", svgType: "plantarPressure", desc: "Interactive fluid and contact pressure simulation across surface areas." }
+                        ]
+                    },
+                    {
+                        id: 9,
+                        title: "Chapter 9: Fluid Dynamics",
+                        desc: "Aerodynamics and hydrodynamics: form drag, skin friction drag, wave drag, Bernoulli's principle, and the Magnus effect in sports.",
+                        videos: [
+                            { id: "mxItdjF9-cE", title: "Form Drag vs Surface Drag in Sport", channel: "Jarvis Rich" },
+                            { id: "GMmNKUlXXDs", title: "Understanding Aerodynamic Drag", channel: "The Efficient Engineer" },
+                            { id: "iGqrQr8Lg-E", title: "Fluid Dynamics in Sports | Engineering Explained", channel: "Virginia Tech" },
+                            { id: "eKEorBipbO8", title: "Bernoulli's Principle Explained", channel: "GetAClass Physics" },
+                            { id: "BRhq5Rrbr4A", title: "The Magnus Effect: Spin Diagrams", channel: "PE / Biomechanics" },
+                            { id: "oKAvF43eAxU", title: "Air and Water Dynamics: Lift & Drag", channel: "Sports Science Academy" }
+                        ],
+                        webResources: [
+                            { title: "Fluid Mechanics in Sport — TeachPE", url: "https://www.teachpe.com/biomechanics", desc: "Overview of drag coefficients, streamlining, and lift forces in swimming and cycling." },
+                            { title: "Magnus Force and Centripetal Force — Topend Sports", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Physics of curved ball flight in soccer, tennis, and baseball." },
+                            { title: "Hydrodynamics & Buoyancy — Physiopedia", url: "https://www.physio-pedia.com/Biomechanics", desc: "Archimedes' principle, fluid resistance, and aquatic exercise biomechanics." },
+                            { title: "Swimming Biomechanics & Drag Reduction — BrianMac", url: "https://www.brianmac.co.uk/biomechanics.htm", desc: "Techniques for reducing frontal surface area and surface turbulence." },
+                            { title: "Archimedes' Principle & Density — PhET Guide", url: "https://phet.colorado.edu/en/simulations/buoyancy", desc: "Teacher resources explaining fluid displacement and buoyant forces." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Fluid Pressure and Flow (Bernoulli Lab)", url: "https://phet.colorado.edu/en/simulations/fluid-pressure-and-flow", svgType: "fluidFlow", desc: "Simulate fluid velocity, pressure drops, and pipe constrictions." },
+                            { title: "PhET Buoyancy & Relative Density Lab", url: "https://phet.colorado.edu/en/simulations/buoyancy", svgType: "buoyancyTank", desc: "Explore buoyant forces, mass, and fluid displacement in water." },
+                            { title: "PhET Projectile Motion with Air Drag", url: "https://phet.colorado.edu/en/simulations/projectile-motion", svgType: "fluidDrag", desc: "Test the effects of air resistance on sports balls of different diameters." }
+                        ]
+                    },
+                    {
+                        id: 10,
+                        title: "Chapter 10: Video Analysis",
+                        desc: "2D video motion analysis, high-speed camera setup, spatial calibration, digitization, Kinovea, and Tracker software workflows.",
+                        videos: [
+                            { id: "40BvpkIVpCY", title: "Kinovea Sports Video Analysis Tutorial", channel: "Biomechanics Coach" },
+                            { id: "xlxDXjauszg", title: "Motion Capture Analysis: Linear Kinematics", channel: "Palm Beach Atlantic HHP" },
+                            { id: "hsX_P5I0Fq0", title: "Sports Motion Analysis Using Kinovea", channel: "STEAM RIT" },
+                            { id: "Vt4rscvQ26s", title: "Kinovea Gait Analysis Tutorial Step by Step", channel: "Nafim Hassan" },
+                            { id: "soyQjJM-nBE", title: "Kinovea Tutorial 2: Kinematic Data Collection", channel: "Ontario Tech Kinesiology" }
+                        ],
+                        webResources: [
+                            { title: "Kinovea Official Reference Manual", url: "https://www.kinovea.org/help/en/", desc: "Complete user guide for 2D motion tracking, angle measurement, and calibration." },
+                            { title: "Tracker Video Analysis Documentation — OSP", url: "https://opensourcephysics.github.io/tracker-website/", desc: "Open Source Physics documentation for object tracking and automated fitting." },
+                            { title: "Guide to Video Analysis in Biomechanics — Topend Sports", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Best practices for shutter speed, camera positioning, and parallax error prevention." },
+                            { title: "Teaching Motion Concepts via Tracker — ResearchGate", url: "https://www.researchgate.net/publication/403834294_Teaching_Motion_Concepts_Through_Tracker_-_Based_Video_Analysis", desc: "Academic paper on using video analysis in biomechanics curriculum." },
+                            { title: "Tracker User Help & Calibration Guide", url: "https://physlets.org/tracker/tracker_help.pdf", desc: "PDF manual detailing coordinate origin placement and scaling filters." },
+                            { title: "Kinovea Video Analysis Playlist — Let's Teach Science", url: "https://www.youtube.com/playlist?list=PLQ6Lf0qWuJicqbtaj7q0-fUTNNpM_Y9BU", desc: "Video tutorial series on 2D kinematic analysis." }
+                        ],
+                        tryIt: [
+                            { title: "Kinovea 2D Motion Analysis Software Portal", url: "https://www.kinovea.org/help/en/", svgType: "kinovea2d", desc: "Explore open-source 2D biomechanical motion tracking tools." },
+                            { title: "Tracker Video Analysis & Modeling Tool (OSP)", url: "https://opensourcephysics.github.io/tracker-website/", svgType: "trackerPlot", desc: "Interactive physics video analysis and modeling environment." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Section 3: Mechanical Principles of Human Motion",
+                chapters: [
+                    {
+                        id: 11,
+                        title: "Chapter 11: Linear & Angular Kinematics and Kinetics",
+                        desc: "Displacement, velocity, acceleration, Newton's laws of linear & angular motion, impulse-momentum relationship, and torque kinetics.",
+                        videos: [
+                            { id: "UO0FoNFFP6M", title: "Linear Kinetics Explained | Biomechanics", channel: "Professor Of P.E" },
+                            { id: "zvk7ILADYMo", title: "Angular Kinematics in Human Movement", channel: "ALZUBE Academy" },
+                            { id: "jNc2SflUl9U", title: "Angular Motion and Torque", channel: "Professor Dave Explains" },
+                            { id: "2dU2Okz-FRc", title: "How to Solve Angular Kinematics Problems", channel: "Dan the Tutor" },
+                            { id: "hwHy4Dewc7g", title: "Curvilinear Motion: Normal & Tangential", channel: "Question Solutions" },
+                            { id: "JGO_zDWmkvk", title: "Newton's 3 Laws, with a Bicycle", channel: "TED-Ed" },
+                            { id: "HizI2O6tdV4", title: "Impulse and Momentum in Sports Biomechanics", channel: "Logan Moore" },
+                            { id: "saz2X06jLUk", title: "Linear Kinetics: Newton's Laws Crash Course", channel: "Kimberly Baxter" }
+                        ],
+                        webResources: [
+                            { title: "OpenStax Univ Physics: Linear Momentum & Impulse", url: "https://openstax.org/books/university-physics-volume-1/pages/9-1-linear-momentum", desc: "Fundamental principles of impulse-momentum theorem and impact mechanics." },
+                            { title: "Physics Classroom: 1D Kinematics & Displacement", url: "https://www.physicsclassroom.com/class/1DKin/Lesson-1/Distance-and-Displacement", desc: "Interactive lessons on position-time curves and velocity vectors." },
+                            { title: "LibreTexts Body Physics: Motion to Metabolism", url: "https://phys.libretexts.org/Bookshelves/Conceptual_Physics/Body_Physics_-_Motion_to_Metabolism_(Davis)", desc: "Physics principles specifically contextualized for human physiology and movement." },
+                            { title: "OpenStax College Physics: Rotational Motion & Torque", url: "https://openstax.org/books/college-physics-2e/pages/10-introduction-to-rotational-motion-and-angular-momentum", desc: "Equations governing angular acceleration, rotational inertia, and moment of momentum." },
+                            { title: "Physiopedia: Angular Kinetics & Moment of Inertia", url: "https://www.physio-pedia.com/Introduction_to_Human_Biomechanics_-_External_Forces", desc: "Applying moment of inertia adjustments in athletic equipment and body positions." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Forces and Motion: Net Force & Acceleration Lab", url: "https://phet.colorado.edu/en/simulations/forces-and-motion-basics", svgType: "phetForces", desc: "Simulate force, mass, and acceleration relationships." },
+                            { title: "PhET Collision Lab — Impulse & Elasticity", url: "https://phet.colorado.edu/en/simulations/collision-lab", svgType: "vector", desc: "Investigate 1D/2D collisions, elastic impacts, and momentum conservation." },
+                            { title: "PhET Torque Simulator — Angular Acceleration Lab", url: "https://phet.colorado.edu/en/simulations/torque", svgType: "rotationTurntable", desc: "Apply torque to rotating disks and measure angular momentum." },
+                            { title: "Omni Impulse & Momentum Calculator", url: "https://www.omnicalculator.com/physics/impulse-momentum", svgType: "biomech2d", desc: "Calculate impact forces, contact duration, and change in velocity." }
+                        ]
+                    },
+                    {
+                        id: 12,
+                        title: "Chapter 12: Gravity, Weight & Centre of Mass",
+                        desc: "Segmental body parameter estimation, reaction board techniques, segmentation method for COM location, and dynamic stability limits.",
+                        videos: [
+                            { id: "hcR5vlEWRLA", title: "Human Center of Gravity & Base of Support (2 Methods)", channel: "ALZUBE Academy" },
+                            { id: "ouyiR8g3MO4", title: "3 Ways to Calculate Center of Mass Position", channel: "Sam Likes Biomechanics" },
+                            { id: "e4YH5IPKb98", title: "Reaction Board Techniques for Segmental Parameters", channel: "JoVE Biomechanics" },
+                            { id: "5s1gEi5wfLg", title: "Mastering Balance: COG & Stability", channel: "Muscle & Motion" },
+                            { id: "RkeVWysS8Ow", title: "Center of Mass vs Center of Gravity", channel: "Bertec" },
+                            { id: "jQDEOwrR4UU", title: "Equilibrium of Rigid Bodies (2D Coplanar Forces)", channel: "Question Solutions" },
+                            { id: "qInzrJ3-X-c", title: "Rigid Bodies Relative Motion & Segmental Dynamics", channel: "Question Solutions" }
+                        ],
+                        webResources: [
+                            { title: "Univ. of Vienna: Dempster & Winter Anthropometric Tables", url: "https://www.univie.ac.at/cga/teach-in/inverse-dynamics.html", desc: "Classic segmental mass percentages and COM location ratios for biomechanical modeling." },
+                            { title: "OpenStax Physics: Gravitation & Weight", url: "https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation", desc: "Mathematical fundamentals of gravitational forces and weight dynamics." },
+                            { title: "Physiopedia: Centre of Gravity & Postural Stability", url: "https://www.physio-pedia.com/Centre_of_Gravity", desc: "Postural control systems and dynamic balance testing protocols." },
+                            { title: "OpenStax Univ Physics: Center of Mass & Equilibrium", url: "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass", desc: "System of particles center of mass integration and static stability criteria." },
+                            { title: "TeachPE: Stability & Balance in Athletics", url: "https://www.teachpe.com/biomechanics", desc: "Application of stance width, lowering COG, and line of gravity." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Gravity Force Lab — Inverse-Square Law", url: "https://phet.colorado.edu/en/simulations/gravity-force-lab", svgType: "comStability", desc: "Visualize gravitational attraction and distance-mass variables." },
+                            { title: "PhET Balancing Act — Reaction Board Torque Sim", url: "https://phet.colorado.edu/en/simulations/balancing-act", svgType: "comBalance", desc: "Simulate reaction board balance calculations for unknown masses." },
+                            { title: "Omni Center of Mass Calculator — Multi-Segment", url: "https://www.omnicalculator.com/physics/center-of-mass", svgType: "torqueLever", desc: "Compute weighted center of coordinates for multi-segment bodies." }
+                        ]
+                    },
+                    {
+                        id: 13,
+                        title: "Chapter 13: Mechanical Behaviour of Bodies in Contact (Friction)",
+                        desc: "Normal forces, coefficient of static/kinetic friction, surface traction, footwear-surface interactions, and shear stress on soft tissues.",
+                        videos: [
+                            { id: "3EbUa5ZDybg", title: "Frictional Forces: Static and Kinetic", channel: "Professor Dave Explains" },
+                            { id: "cSSraxbKY54", title: "Static and Kinetic Friction Diagrams", channel: "Leah4sci" },
+                            { id: "Zi28R3Quvbk", title: "Coefficient of Friction & Friction in Sports", channel: "Physical Education" },
+                            { id: "HLhj8vRL8yI", title: "Static vs. Rolling Friction Breakdown", channel: "Vyas Edification" },
+                            { id: "_8llrkAtHbk", title: "Ground Reaction Force & Shear Friction", channel: "Surehab Healthcare" },
+                            { id: "ORdWcXJLOlc", title: "GRF Simplified (Braking vs. Propulsive Shear)", channel: "HUTCHvsNPTE" },
+                            { id: "j30G6NS_sdc", title: "Forces: Friction, Air Resistance & Contact", channel: "Inspire Education" }
+                        ],
+                        webResources: [
+                            { title: "OpenStax Univ Physics: Static and Kinetic Friction", url: "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction", desc: "Comprehensive text on dry friction laws and surface roughness effects." },
+                            { title: "Physics Classroom: Inclined Planes & Normal Force", url: "https://www.physicsclassroom.com/class/vectors/Lesson-3/Inclined-Planes", desc: "Vector decomposition of gravity into normal force and parallel sliding force." },
+                            { title: "PubMed Central: Shoe-Surface Traction & Injury Risk", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3445175/", desc: "Open access research on rotational friction, stud design, and ACL injury rates." },
+                            { title: "Topend Sports: Ground Reaction Forces & Traction", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Friction considerations in sprinters' blocks, court shoes, and turf spikes." },
+                            { title: "Physiopedia: Shear Stress & Soft-Tissue Loading", url: "https://www.physio-pedia.com/Biomechanics", desc: "Clinical breakdown of shear forces causing plantar calluses and skin tears." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Friction — Microscopic Contact & Heat Sim", url: "https://phet.colorado.edu/en/simulations/friction", svgType: "frictionLab", desc: "Atomic-scale simulation of rubbing surfaces and thermal energy generation." },
+                            { title: "PhET The Ramp: Inclined Plane Friction Lab", url: "https://phet.colorado.edu/en/simulations/the-ramp", svgType: "plantarPressure", desc: "Test static slip angle and kinetic sliding down inclined ramps." },
+                            { title: "Omni Friction Calculator — Static & Kinetic", url: "https://www.omnicalculator.com/physics/friction", svgType: "torqueLever", desc: "Calculate normal force, push force required, and friction coefficients." },
+                            { title: "PhET Under Pressure — Stress & Area Explorer", url: "https://phet.colorado.edu/en/simulations/under-pressure", svgType: "phetForces", desc: "Examine contact force concentrated over small vs large surface areas." }
+                        ]
+                    },
+                    {
+                        id: 14,
+                        title: "Chapter 14: Fluid Dynamics in Sports (Aerodynamics & Hydrodynamics)",
+                        desc: "Reynolds number, boundary layer flow, laminar vs turbulent flow, surface roughing, golf ball dimples, drafted cycling aerodynamics, and swimming propulsive lift.",
+                        videos: [
+                            { id: "GMmNKUlXXDs", title: "Understanding Aerodynamic Drag (Form Drag & Skin)", channel: "The Efficient Engineer" },
+                            { id: "mxItdjF9-cE", title: "Form Drag vs Surface Drag in Sport", channel: "Jarvis Rich" },
+                            { id: "iGqrQr8Lg-E", title: "Fluid Dynamics in Sports | Engineering Explained", channel: "Virginia Tech" },
+                            { id: "eKEorBipbO8", title: "Bernoulli's Principle Explained", channel: "GetAClass Physics" },
+                            { id: "BRhq5Rrbr4A", title: "The Magnus Effect: Spin Diagrams", channel: "PE / Biomechanics" },
+                            { id: "oKAvF43eAxU", title: "Air & Water Dynamics: Lift & Drag", channel: "Sports Science Academy" },
+                            { id: "hD1gMWkSdH0", title: "Escape Swimming & Hydrodynamic Analysis", channel: "David Sánchez Domene" },
+                            { id: "WQ9AH2S8B6Y", title: "Rotational Spin & Tangential Fluid Velocity", channel: "The Organic Chemistry Tutor" }
+                        ],
+                        webResources: [
+                            { title: "NASA Glenn: Beginner's Guide to Aerodynamics", url: "https://www.grc.nasa.gov/www/k-12/airplane/bga.html", desc: "NASA educational portal detailing drag equations, lift generation, and foil design." },
+                            { title: "OpenStax Physics: Fluid Statics & Archimedes' Principle", url: "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle", desc: "Fluid density, buoyant forces, and body composition hydrodynamics." },
+                            { title: "PubMed Central: Hydrodynamics of Human Swimming", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761731/", desc: "Open access review of active vs passive drag in competitive swimmers." },
+                            { title: "Topend Sports: Magnus Force & Cycling Aerodynamics", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Drafting tactics, aero-bars, and curveballs in sports." },
+                            { title: "TeachPE: Fluid Mechanics — Buoyancy, Drag & Lift", url: "https://www.teachpe.com/biomechanics", desc: "Simplified fluid physics explanations for sports science students." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Buoyancy Basics — Displacement Lab", url: "https://phet.colorado.edu/en/simulations/buoyancy-basics", svgType: "buoyancyTank", desc: "Test submerged objects and fluid level displacement." },
+                            { title: "NASA FoilSim Student — Interactive Airfoil Sim", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilsimstudent/", svgType: "fluidDrag", desc: "Simulate lift, drag, airspeed, and angle of attack on airfoils." },
+                            { title: "PhET Fluid Pressure & Flow — Bernoulli Lab", url: "https://phet.colorado.edu/en/simulations/fluid-pressure-and-flow", svgType: "fluidFlow", desc: "Observe pressure changes and flow speed in variable pipes." },
+                            { title: "Omni Reynolds Number & Drag Calculator", url: "https://www.omnicalculator.com/physics/drag-equation", svgType: "vector", desc: "Calculate drag force based on frontal area, speed, and fluid density." }
+                        ]
+                    },
+                    {
+                        id: 15,
+                        title: "Chapter 15: Biomechanical Analyses & Video Software Tutorials",
+                        desc: "Comparative evaluation of 2D & 3D software: Kinovea, Tracker, OpenCap markerless AI tracking, Mokka C3D analyzers, and motion capture workflows.",
+                        videos: [
+                            { id: "xlxDXjauszg", title: "Motion Capture Analysis: Kinovea Tutorial", channel: "Palm Beach Atlantic HHP" },
+                            { id: "G9Weo8lv_Yw", title: "Biomechanics & Gait Analysis Using Kinovea", channel: "IamMithu" },
+                            { id: "40BvpkIVpCY", title: "Kinovea Sports Video Software Tutorial", channel: "Biomechanics Coach" },
+                            { id: "soyQjJM-nBE", title: "Kinovea Tutorial: Kinematic Data Collection", channel: "Ontario Tech Kinesiology" },
+                            { id: "Er5RpcJ8o1Y", title: "Sports2D Markerless Kinematic Analysis Tutorial", channel: "David Pagnon" },
+                            { id: "SgEF0GLDZV8", title: "3D Motion Capture Data Cleaning in Cortex", channel: "Stella Project" },
+                            { id: "UHXjvYXLAhY", title: "Vicon Nexus 3D Motion Capture Workflows", channel: "Vicon" }
+                        ],
+                        webResources: [
+                            { title: "Kinovea Official Documentation Manual", url: "https://www.kinovea.org/help/en/", desc: "Detailed step-by-step guides for semi-automated tracking and dual-camera sync." },
+                            { title: "C3D.org Biomechanics Standard File Format", url: "https://www.c3d.org/", desc: "Standard repository and specifications for 3D marker coordinate and force plate files." },
+                            { title: "OpenCap: Markerless Smartphone 3D Motion Capture", url: "https://www.opencap.ai/", desc: "Stanford AI web platform for markerless 3D musculoskeletal kinematic estimation." },
+                            { title: "Tracker Video Analysis Documentation (OSP)", url: "https://opensourcephysics.github.io/tracker-website/", desc: "Documentation for auto-tracker, dynamic particle models, and data filters." },
+                            { title: "Sports2D Open-Source Pose & Angle Extraction", url: "https://github.com/perfanalytics/sports2d", desc: "Open-source Python repository for extracting 2D joint angles from raw video." }
+                        ],
+                        tryIt: [
+                            { title: "Kinovea Open-Source 2D Motion Workspace", url: "https://www.kinovea.org/", svgType: "kinovea2d", desc: "Download and test the premier open-source video analysis application." },
+                            { title: "Mokka 3D Motion Kinematic & Kinetic Viewer", url: "https://biomechanical-toolkit.github.io/mokka/", svgType: "trackerPlot", desc: "Web viewer for inspecting C3D biomechanical trial datasets." },
+                            { title: "Tracker Video Analysis & Modeling Tool (OSP)", url: "https://opensourcephysics.github.io/tracker-website/", svgType: "phetProjectile", desc: "Open-source physics video digitization workspace." },
+                            { title: "OpenCap Cloud 3D Kinematics Portal", url: "https://www.opencap.ai/", svgType: "biomech2d", desc: "Explore web-based smartphone 3D markerless motion capture." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Section 4: Qualitative & Quantitative Biomechanical Assessment",
+                chapters: [
+                    {
+                        id: 16,
+                        title: "Chapter 16: Qualitative Analysis, Camera Setup & Movement Phases",
+                        desc: "Knudson & Morrison qualitative movement diagnosis framework, camera positioning, shutter speed selection, parallax error prevention, phase identification, and key event breakdown.",
+                        videos: [
+                            { id: "G9Weo8lv_Yw", title: "Video Analysis Setup & Angle Measurement", channel: "IamMithu" },
+                            { id: "Er5RpcJ8o1Y", title: "Sports2D Markerless Joint Angle Tracking", channel: "David Pagnon" },
+                            { id: "h_qEYxM1mp4", title: "Running Gait Kinematics: Plane Observation", channel: "Movement Science" },
+                            { id: "5Z6shSu96CM", title: "Gait Range of Motion & Movement Phases", channel: "Alexandra Kopelovich" },
+                            { id: "xlxDXjauszg", title: "Linear Kinematics & Phase Tracking", channel: "Palm Beach Atlantic HHP" },
+                            { id: "tDVo9meyWs4", title: "Movement Variability in Sports Performance", channel: "Shawn Myszka" },
+                            { id: "I4P2n2gCeQ4", title: "Constraints-Led Approach to Movement Analysis", channel: "Australian Sports Commission" }
+                        ],
+                        webResources: [
+                            { title: "PubMed Central: Qualitative Movement Diagnosis Guidelines", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761724/", desc: "Comprehensive framework for systemic qualitative visual evaluation." },
+                            { title: "Physiopedia: Motor Learning & Augmented Feedback", url: "https://www.physio-pedia.com/Motor_Learning", desc: "Knowledge of performance (KP) vs knowledge of results (KR) in coaching." },
+                            { title: "PubMed Central: Movement Variability in Biomechanics", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2653877/", desc: "Bartlett et al. classic review on functional movement variability." },
+                            { title: "Kinovea Camera Calibration & Shutter Speed Guide", url: "https://www.kinovea.org/help/en/", desc: "Setting shutter speeds to prevent motion blur in high-velocity movements." },
+                            { title: "Topend Sports: Qualitative vs Quantitative Assessment", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Comparing observational checklists against instrumented biomechanical labs." }
+                        ],
+                        tryIt: [
+                            { title: "Kinovea Stopwatch & Frame-Rate Shutter Lab", url: "https://www.kinovea.org/help/en/", svgType: "kinovea2d", desc: "Calibrate time-stamps and calculate frame-by-frame event durations." },
+                            { title: "Sports2D Interactive Pose & Joint Angle Tracker", url: "https://github.com/perfanalytics/sports2d", svgType: "biomech2d", desc: "Automated joint keypoint tracking from single-camera video." },
+                            { title: "MySimulator 2D Movement Phase Explorer", url: "https://www.mysimulator.uk/physics/biomechanics-simulator/", svgType: "phetForces", desc: "Break down movement sequences into preparation, execution, and follow-through." }
+                        ]
+                    },
+                    {
+                        id: 17,
+                        title: "Chapter 17: Deterministic Models in Sports Performance",
+                        desc: "Constructing hierarchical deterministic diagrams, identifying mechanical factors governing performance (e.g. jump height, throwing distance, sprint speed), and impulse-momentum linkages.",
+                        videos: [
+                            { id: "Iz6t9ZnviiQ", title: "The Running Gait Cycle & Locomotor Determinants", channel: "Biomechanics of Movement" },
+                            { id: "PfHNOwmmik4", title: "Linking Running Motion to Ground Force", channel: "LocomotorLabTCU" },
+                            { id: "11uS8bwkfcc", title: "Force Plate Determinants for Vertical Jump", channel: "The Movement System" },
+                            { id: "HizI2O6tdV4", title: "Impulse and Momentum in Throwing & Jumping", channel: "Logan Moore" },
+                            { id: "hwHy4Dewc7g", title: "Curvilinear Flight & Release Angle Optimization", channel: "Question Solutions" },
+                            { id: "jNc2SflUl9U", title: "Angular Motion & Torque in Striking Actions", channel: "Professor Dave Explains" },
+                            { id: "zvk7ILADYMo", title: "Angular Kinematics in Multi-Joint Movements", channel: "ALZUBE Academy" }
+                        ],
+                        webResources: [
+                            { title: "PubMed Central: Deterministic Modelling in Sports", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761724/", desc: "Chow & Knudson review on structured mechanical deterministic models." },
+                            { title: "Univ. of Vienna: Inverse Dynamics & Hierarchical Models", url: "https://www.univie.ac.at/cga/teach-in/inverse-dynamics.html", desc: "Deconstructing kinetic performance into mechanical sub-components." },
+                            { title: "OpenStax Physics: Projectile Release Height & Range", url: "https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion", desc: "Mathematical relationship between release velocity, angle, and height." },
+                            { title: "BrianMac: Mechanical Determinants of Jumping", url: "https://www.brianmac.co.uk/biomechanics.htm", desc: "Coaching breakdown of impulse generation during take-off phases." },
+                            { title: "OpenStax Physics: Work, Kinetic Energy & Power", url: "https://openstax.org/books/university-physics-volume-1/pages/7-1-work", desc: "Work-energy theorem applied to explosive human jumping and sprinting." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Projectile Motion Lab — Take-Off Speed & Angle", url: "https://phet.colorado.edu/en/simulations/projectile-motion", svgType: "phetProjectile", desc: "Test how release velocity vs angle dictates horizontal displacement." },
+                            { title: "Omni Projectile Motion & Range Calculator", url: "https://www.omnicalculator.com/physics/projectile-motion", svgType: "projectile", desc: "Calculate max jump flight time and peak trajectory height." },
+                            { title: "Omni Vertical Jump Take-Off Velocity Calculator", url: "https://www.omnicalculator.com/sports/vertical-jump", svgType: "sarcomereForce", desc: "Estimate jump height, take-off velocity, and mechanical power output." },
+                            { title: "PhET Energy Skate Park — Energy Conservation Sim", url: "https://phet.colorado.edu/en/simulations/energy-skate-park", svgType: "vector", desc: "Explore kinetic vs potential energy conversion in airborne skills." }
+                        ]
+                    },
+                    {
+                        id: 18,
+                        title: "Chapter 18: Quantitative Data Reporting & 3D Motion Capture Procedures",
+                        desc: "ISB joint coordinate system (JCS) recommendations, cardan/euler angles, signal filtering (Butterworth), numerical differentiation, and 3D motion capture protocols.",
+                        videos: [
+                            { id: "SgEF0GLDZV8", title: "3D Motion Capture Data Cleaning & Marker ID", channel: "Stella Project" },
+                            { id: "UHXjvYXLAhY", title: "Vicon Nexus 3D Motion Capture Data Processing", channel: "Vicon" },
+                            { id: "xlxDXjauszg", title: "Linear Kinematics Position & Velocity Curves", channel: "Palm Beach Atlantic HHP" },
+                            { id: "1P7zW4nE-oc", title: "Derivatives of Displacement & Velocity Curves", channel: "Rahnu Skills" },
+                            { id: "qInzrJ3-X-c", title: "Rigid Body Segment Velocity Dynamics", channel: "Question Solutions" },
+                            { id: "Er5RpcJ8o1Y", title: "Sports2D Coordinate Data Export Procedures", channel: "David Pagnon" },
+                            { id: "2dU2Okz-FRc", title: "Joint Angle Vector & Trigonometric Calculation", channel: "Dan the Tutor" }
+                        ],
+                        webResources: [
+                            { title: "ISB Joint Coordinate System (JCS) Standards", url: "https://isbweb.org/activities/standards", desc: "International Society of Biomechanics standardization for joint angle reporting." },
+                            { title: "OpenSim Musculoskeletal Modeling Documentation", url: "https://simtk-confluence.stanford.edu:8443/display/OpenSim/Documentation", desc: "Stanford guidelines for inverse kinematics, marker sets, and filtering." },
+                            { title: "C3D.org Technical Reference Guide", url: "https://www.c3d.org/docs/C3D_User_Guide.pdf", desc: "Binary data format specification for 3D marker trajectory synchronization." },
+                            { title: "Univ. of Vienna: Data Filtering & Smoothing Procedures", url: "https://www.univie.ac.at/cga/teach-in/inverse-dynamics.html", desc: "Low-pass Butterworth filtering and finite difference derivative routines." },
+                            { title: "OpenCap: Markerless 3D Keypoint Extraction", url: "https://www.opencap.ai/", desc: "AI multi-camera synchronization and 3D inverse kinematics documentation." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Curve Fitting & Signal Smoothing Explorer", url: "https://phet.colorado.edu/en/simulations/curve-fitting", svgType: "trackerPlot", desc: "Apply polynomial and trendline fits to noisy kinematic data points." },
+                            { title: "PhET Trigonometry Tour — Joint Angle Calculation", url: "https://phet.colorado.edu/en/simulations/trig-tour", svgType: "jointRom", desc: "Practice vector decomposition, unit circle trigonometry, and angles." },
+                            { title: "Mokka 3D C3D Marker & Vector Trajectory Analyzer", url: "https://biomechanical-toolkit.github.io/mokka/", svgType: "kinovea2d", desc: "Inspect raw 3D marker coordinate curves and force vectors." },
+                            { title: "Omni Law of Cosines Joint Angle Calculator", url: "https://www.omnicalculator.com/math/law-of-cosines", svgType: "planes3d", desc: "Calculate internal joint angles from digitized anatomical markers." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Section 5: Clinical & Applied Biomechanical Diagnostics",
+                chapters: [
+                    {
+                        id: 19,
+                        title: "Chapter 19: Normal & Pathological Walking Gait Analysis",
+                        desc: "Stance & swing phases, gait sub-phases (initial contact, loading response, mid-stance, terminal stance, pre-swing), spatiotemporal parameters, and pathological gait deviations (Trendelenburg, antalgic, scissoring, equinus).",
+                        videos: [
+                            { id: "1u6d1CX7o9c", title: "Gait Cycle & Gait Analysis Overview", channel: "Physiotutors" },
+                            { id: "JM0EwSlvR1c", title: "Phases of the Gait Cycle Breakdown", channel: "Physical Therapy Education" },
+                            { id: "c0XdjYX2Y7Q", title: "Understanding the Gait Cycle Step-by-Step", channel: "Instructor Brooks" },
+                            { id: "5Z6shSu96CM", title: "Gait Range of Motion & Joint Phase Animation", channel: "Alexandra Kopelovich" },
+                            { id: "_8llrkAtHbk", title: "Ground Reaction Forces During Gait Cycle", channel: "Surehab Healthcare" },
+                            { id: "ORdWcXJLOlc", title: "GAIT: Ground Reaction Forces Simplified", channel: "HUTCHvsNPTE" },
+                            { id: "nmSEtrn_T5A", title: "Trendelenburg, Antalgic & Waddling Gait", channel: "USMLE pass" },
+                            { id: "MKiyKWinb2I", title: "What You Must Know About Trendelenburg Gait", channel: "AECorner Community" }
+                        ],
+                        webResources: [
+                            { title: "Physiopedia: The Gait Cycle (Rancho Los Amigos)", url: "https://www.physio-pedia.com/Gait", desc: "Terminology, gait cycle percentages, stance vs swing phase breakdown." },
+                            { title: "PubMed Central: Gait Disorders in Adults & Elderly", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5318488/", desc: "Pirker & Katzenschlager clinical classification of neurological and musculoskeletal gait deviations." },
+                            { title: "PubMed Central: Guidelines for Spatiotemporal Gait Parameters", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5540886/", desc: "Reference values for step length, stride time, velocity, and cadence." },
+                            { title: "Physiopedia: Pathological Gaits & Deviations", url: "https://www.physio-pedia.com/Gait_Deviations", desc: "Diagnostic criteria for antalgic, Trendelenburg, ataxic, and spastic gait." },
+                            { title: "Physiopedia: Muscle Activity During Normal Gait", url: "https://www.physio-pedia.com/Muscle_Activity_During_Gait", desc: "Electromyographic firing patterns of tibialis anterior, quadriceps, and gluteals." }
+                        ],
+                        tryIt: [
+                            { title: "OpenSim Gait2392 Musculoskeletal Walking Model", url: "https://simtk.org/projects/opensim", svgType: "biomech2d", desc: "3D musculoskeletal walking simulation and joint force analyzer." },
+                            { title: "Kinovea 2D Walking Gait Temporal & Joint Lab", url: "https://www.kinovea.org/", svgType: "kinovea2d", desc: "Measure step cadence, stance duration, and knee flexion angles." },
+                            { title: "Mokka 3D Clinical Gait C3D Butterfly Vector Viewer", url: "https://biomechanical-toolkit.github.io/mokka/", svgType: "trackerPlot", desc: "Visualize center of pressure butterfly diagrams during walking." }
+                        ]
+                    },
+                    {
+                        id: 20,
+                        title: "Chapter 20: Running Gait Biomechanics & Injury Mechanics",
+                        desc: "Kinematics and kinetics of distance running vs sprinting, spring-mass model, foot strike patterns (rearfoot, midfoot, forefoot), vertical stiffness, and overuse injury mechanisms (patellofemoral pain, ITB syndrome, plantar fasciitis).",
+                        videos: [
+                            { id: "Iz6t9ZnviiQ", title: "The Running Gait Cycle & Running Energetics", channel: "Biomechanics of Movement" },
+                            { id: "h_qEYxM1mp4", title: "Running Gait Kinematics Tutorial", channel: "Movement Science" },
+                            { id: "PfHNOwmmik4", title: "Concise Physics & Ground Forces of Running", channel: "LocomotorLabTCU" },
+                            { id: "-gU9zioir7w", title: "Decoding Gait: Foot Strike Mechanics", channel: "Zac Cupples" },
+                            { id: "G9Weo8lv_Yw", title: "Running Gait Video Analysis in Kinovea", channel: "IamMithu" },
+                            { id: "ORdWcXJLOlc", title: "Braking Impulse & Ground Forces in Running", channel: "HUTCHvsNPTE" },
+                            { id: "_8llrkAtHbk", title: "Ground Reaction Force & Shear Loading in Running", channel: "Surehab Healthcare" }
+                        ],
+                        webResources: [
+                            { title: "PubMed Central: Biomechanics of Running (Novacheck)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2553652/", desc: "Classic landmark paper analyzing joint moments, powers, and energy transfer in running." },
+                            { title: "Physiopedia: Running Biomechanics & Overuse Injury", url: "https://www.physio-pedia.com/Running_Biomechanics", desc: "Duty factor, cadence manipulation, ground impact peaks, and tissue overload." },
+                            { title: "PubMed Central: Foot Strike Patterns & Impact Forces", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3445255/", desc: "Comparative analysis of loading rates between rearfoot and forefoot strikers." },
+                            { title: "PubMed Central: Step Rate Manipulation & Joint Loading", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3022995/", desc: "Research proving how increasing cadence by 5-10% reduces knee impact forces." },
+                            { title: "Topend Sports: Running Biomechanics & Stride Frequency", url: "https://www.topendsports.com/biomechanics/index.htm", desc: "Optimizing stride length vs stride frequency for elite performance." }
+                        ],
+                        tryIt: [
+                            { title: "PhET Masses and Springs — Spring-Mass Running Sim", url: "https://phet.colorado.edu/en/simulations/masses-and-springs", svgType: "sarcomereForce", desc: "Simulate leg spring stiffness, tendon energy storage, and bounce frequency." },
+                            { title: "Omni Running Cadence & Step Length Calculator", url: "https://www.omnicalculator.com/sports/running-cadence", svgType: "projectile", desc: "Calculate stride length, step rate, and forward velocity relationships." },
+                            { title: "Kinovea 2D Treadmill Running Foot-Strike Lab", url: "https://www.kinovea.org/", svgType: "kinovea2d", desc: "Analyze heel angle at initial contact and knee flexion at stance mid-point." }
+                        ]
+                    },
+                    {
+                        id: 21,
+                        title: "Chapter 21: Applied Lab Diagnostics: Force Plate, Isokinetics & sEMG",
+                        desc: "Instrumentation and protocols for biomechanics labs: force plate force-time curve diagnostics (CMJ, drop jump, RSI), isokinetic dynamometry (Biodex peak torque & H:Q ratios), and surface electromyography (sEMG SENIAM electrode placement & signal processing).",
+                        videos: [
+                            { id: "11uS8bwkfcc", title: "Force Plate Testing for Vertical Jump (CMJ)", channel: "The Movement System" },
+                            { id: "2UlVN-dXKGA", title: "Understanding Countermovement Jump (CMJ) Curves", channel: "VALD Performance" },
+                            { id: "QA0qfmcV_Is", title: "Drop Jump Reactive Strength Index (RSI) Testing", channel: "SHRP Training" },
+                            { id: "G8zkeHTWqZ0", title: "Isokinetic Muscle Testing Using Biodex System 4", channel: "Biodex Rehabilitation" },
+                            { id: "tptymhaEQ60", title: "Isokinetic Knee Strength & Return-to-Sport", channel: "Dr. Michael Jeanfavre" },
+                            { id: "8UzdS-9hD4w", title: "Isometric vs Isotonic Contraction Physiology", channel: "Nonstop Neuron" },
+                            { id: "gHsZ0bwxMsg", title: "Electromyography (EMG) in Sport Science", channel: "University of Derby" },
+                            { id: "R2q-U_S9JfI", title: "How to Place Surface EMG Electrodes", channel: "Spes Medica" },
+                            { id: "fELNK5lYznI", title: "EMG Sensor Placement & Signal Acquisition", channel: "B.E.A.R. Lab" }
+                        ],
+                        webResources: [
+                            { title: "SENIAM Project: Surface EMG Placement Standards", url: "http://www.seniam.org/", desc: "European recommendations for sensor location, inter-electrode distance, and skin prep." },
+                            { title: "PubMed Central: Countermovement Jump Force-Time Curve", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5969184/", desc: "Detailed breakdown of unweighing, braking, propulsive, and flight phases." },
+                            { title: "PubMed Central: Isokinetic Dynamometry in ACL Rehab", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3811735/", desc: "Evaluating hamstring to quadriceps peak torque ratios (H:Q) and limb symmetry index." },
+                            { title: "Physiopedia: Surface Electromyography (sEMG) in Sport", url: "https://www.physio-pedia.com/Electromyography_(EMG)", desc: "Signal rectification, RMS filtering, normalization (%MVC), and muscle activation timing." },
+                            { title: "Physiopedia: Isokinetic Testing & Torque-Velocity", url: "https://www.physio-pedia.com/Isokinetic_Exercise", desc: "Isokinetic force velocity relationships and eccentric deceleration capacity." },
+                            { title: "PubMed Central: Reactive Strength Index (RSI) Diagnostics", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637913/", desc: "Fast stretch-shortening cycle diagnostic protocols using drop jump contact times." }
+                        ],
+                        tryIt: [
+                            { title: "Omni Vertical Jump & Power Output Calculator", url: "https://www.omnicalculator.com/sports/vertical-jump", svgType: "sarcomereForce", desc: "Compute flight-time jump height, peak mechanical power, and RSI values." },
+                            { title: "Mokka 3D Ground Reaction Force & sEMG Viewer", url: "https://biomechanical-toolkit.github.io/mokka/", svgType: "trackerPlot", desc: "Synchronize force plate 3D vector channels with sEMG muscle activity." },
+                            { title: "PhET Hooke's Law — Tendon Stiffness & Elasticity", url: "https://phet.colorado.edu/en/simulations/hookes-law", svgType: "torqueLever", desc: "Test force-deformation curves, spring stiffness, and stored elastic potential energy." },
+                            { title: "Omni Torque & Angular Power Calculator", url: "https://www.omnicalculator.com/physics/torque", svgType: "phetForces", desc: "Calculate peak rotational torque, joint angular velocity, and mechanical power." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // --------------------------------------------------------------------
+        // APPLICATION STATE
+        // --------------------------------------------------------------------
+        let state = {
+            currentSectionId: null, // null means Home Page
+            currentChapterId: null,
+            activeTab: 'all', // 'all', 'videos', 'web', 'tryit'
+            expandedSections: [1, 2, 3, 4, 5]
+        };
+
+        // --------------------------------------------------------------------
+        // INITIALIZATION
+        // --------------------------------------------------------------------
+        window.onload = function() {
+            renderSidebar();
+            navigateToHome();
+        };
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        function toggleSectionAccordion(secId, event) {
+            if(event) event.stopPropagation();
+            if (state.expandedSections.includes(secId)) {
+                state.expandedSections = state.expandedSections.filter(id => id !== secId);
+            } else {
+                state.expandedSections.push(secId);
+            }
+            renderSidebar();
+        }
+
+        // --------------------------------------------------------------------
+        // RENDER SIDEBAR
+        // --------------------------------------------------------------------
+        function renderSidebar() {
+            const nav = document.getElementById('sidebar-nav');
+            let html = '';
+
+            SECTIONS.forEach(sec => {
+                const isExpanded = state.expandedSections.includes(sec.id);
+                html += `
+                    <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+                        <button onclick="toggleSectionAccordion(${sec.id}, event)" class="w-full px-3 py-2.5 bg-slate-100/80 hover:bg-slate-200/60 flex items-center justify-between text-left transition-colors">
+                            <span class="font-heading font-bold text-xs text-slate-800 line-clamp-1">${sec.title}</span>
+                            <svg class="w-4 h-4 text-slate-500 transform transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        ${isExpanded ? `
+                            <div class="p-1 space-y-0.5 bg-white">
+                                ${sec.chapters.map(chap => {
+                                    const isActive = (state.currentChapterId === chap.id);
+                                    return `
+                                        <button onclick="selectChapter(${sec.id}, ${chap.id})" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all flex items-center justify-between ${isActive ? 'bg-teal-50 text-teal-800 font-semibold border-l-4 border-teal-600 shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}">
+                                            <span class="line-clamp-1">${chap.title}</span>
+                                            <span class="text-[10px] opacity-60 ml-1 font-mono">${chap.videos.length}v</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            nav.innerHTML = html;
+        }
+
+        // --------------------------------------------------------------------
+        // NAVIGATION HANDLERS
+        // --------------------------------------------------------------------
+        function navigateToHome() {
+            state.currentSectionId = null;
+            state.currentChapterId = null;
+            renderBreadcrumbs();
+            renderSidebar();
+            renderHomePage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectChapter(secId, chapId) {
+            state.currentSectionId = secId;
+            state.currentChapterId = chapId;
+            state.activeTab = 'all';
+            renderBreadcrumbs();
+            renderSidebar();
+            renderChapterView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+
+        function navigateChapter(direction) {
+            if (!state.currentChapterId) return;
+            let allChaps = [];
+            SECTIONS.forEach(s => s.chapters.forEach(c => allChaps.push({ secId: s.id, chapId: c.id })));
+            
+            const currIdx = allChaps.findIndex(item => item.chapId === state.currentChapterId);
+            const targetIdx = currIdx + direction;
+
+            if (targetIdx >= 0 && targetIdx < allChaps.length) {
+                const target = allChaps[targetIdx];
+                selectChapter(target.secId, target.chapId);
+            }
+        }
+
+        function renderBreadcrumbs() {
+            const bcSection = document.getElementById('bc-section');
+            const bcChapter = document.getElementById('bc-chapter');
+            const btnPrev = document.getElementById('btn-prev-chap');
+            const btnNext = document.getElementById('btn-next-chap');
+
+            if (!state.currentChapterId) {
+                bcSection.textContent = "Home Page";
+                bcChapter.textContent = "Authors & Overview";
+                btnPrev.disabled = true;
+                btnNext.disabled = true;
+                return;
+            }
+
+            const sec = SECTIONS.find(s => s.id === state.currentSectionId);
+            const chap = sec ? sec.chapters.find(c => c.id === state.currentChapterId) : null;
+
+            if (sec && chap) {
+                bcSection.textContent = `Section ${sec.id}`;
+                bcChapter.textContent = `Chapter ${chap.id}`;
+            }
+
+            // Prev / Next button state
+            let allChaps = [];
+            SECTIONS.forEach(s => s.chapters.forEach(c => allChaps.push(c.id)));
+            const currIdx = allChaps.indexOf(state.currentChapterId);
+
+            btnPrev.disabled = (currIdx <= 0);
+            btnNext.disabled = (currIdx >= allChaps.length - 1);
+        }
+
+        // --------------------------------------------------------------------
+        // HOME PAGE RENDERER
+        // --------------------------------------------------------------------
+        function renderHomePage() {
+            const container = document.getElementById('main-content');
+
+            container.innerHTML = `
+                <!-- HERO BANNER -->
+                <div class="relative bg-gradient-to-br from-navy-800 via-navy-900 to-teal-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl overflow-hidden mb-12 border border-navy-700">
+                    <div class="absolute -right-12 -bottom-12 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 max-w-3xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold tracking-wide uppercase mb-4 border border-teal-500/30">
+                            Academic Textbook Companion Website
+                        </span>
+                        <h1 class="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4">
+                            Applied Biomechanics and Kinesiology
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-lg leading-relaxed mb-6 font-light">
+                            In Sports, Exercise and Rehabilitation — A comprehensive multi-media digital library featuring 21 interactive chapters, 140+ curated lecture videos, 100+ open-access web literature resources, and 70+ interactive digital simulators.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="selectChapter(1, 1)" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-heading font-bold text-sm shadow-lg hover:shadow-teal-500/25 transition-all flex items-center gap-2">
+                                <span>Start Reading — Chapter 1</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CRITICAL REQUIREMENT 1: AUTHOR PROFILES -->
+                <section class="mb-14">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900">Co-Authors & Academic Directors</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Distinguished faculty and sports science researchers</p>
+                        </div>
+                        <span class="h-1 flex-1 bg-slate-200 ml-6 rounded-full hidden sm:block"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        ${AUTHORS.map(author => `
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group">
+                                <div class="relative w-36 h-36 mb-5 rounded-2xl overflow-hidden shadow-md group-hover:scale-105 transition-transform duration-300 bg-slate-100 flex items-center justify-center border-2 border-teal-600/30">
+                                    <img 
+                                        src="${author.img}" 
+                                        alt="${author.name}" 
+                                        class="w-full h-full object-cover"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    >
+                                    <div class="hidden w-full h-full ${author.fallbackBg} text-white flex flex-col items-center justify-center p-2">
+                                        <svg class="w-12 h-12 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                        </svg>
+                                        <span class="text-xs font-bold">${author.name}</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-slate-900 group-hover:text-teal-700 transition-colors">${author.name}</h3>
+                                <p class="text-xs font-semibold text-teal-700 uppercase tracking-wider mt-1">${author.role}</p>
+                                <p class="text-xs text-slate-500 mt-2 font-medium leading-relaxed">${author.dept}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- CURRICULUM OVERVIEW SECTIONS -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900">Book Structure & Sections</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Explore the 5 core sections of the text</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${SECTIONS.map(sec => `
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-teal-500 transition-all">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                                    <div>
+                                        <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Section 0${sec.id}</span>
+                                        <h3 class="font-heading font-bold text-lg text-slate-900">${sec.title}</h3>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold self-start sm:self-auto">
+                                        ${sec.chapters.length} Chapters
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                    ${sec.chapters.map(chap => `
+                                        <button onclick="selectChapter(${sec.id}, ${chap.id})" class="text-left p-3 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-100 hover:border-teal-200 transition-colors group flex flex-col justify-between">
+                                            <span class="text-xs font-bold text-slate-800 group-hover:text-teal-900 line-clamp-1">${chap.title}</span>
+                                            <span class="text-[10px] text-slate-500 mt-2 flex items-center gap-2">
+                                                <span>${chap.videos.length} Videos</span> &bull;
+                                                <span>${chap.tryIt.length} Simulators</span>
+                                            </span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        // --------------------------------------------------------------------
+        // CHAPTER VIEW RENDERER
+        // --------------------------------------------------------------------
+        function renderChapterView() {
+            const container = document.getElementById('main-content');
+            const sec = SECTIONS.find(s => s.id === state.currentSectionId);
+            const chap = sec ? sec.chapters.find(c => c.id === state.currentChapterId) : null;
+
+            if (!chap) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-500">Chapter not found.</div>`;
+                return;
+            }
+
+            // Tab filtering counts
+            const vCount = chap.videos.length;
+            const wCount = chap.webResources.length;
+            const tCount = chap.tryIt.length;
+
+            container.innerHTML = `
+                <!-- CHAPTER HEADER -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-8">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-teal-700 uppercase tracking-wider mb-2">
+                        <span>${sec.title}</span>
+                    </div>
+                    <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mb-3">${chap.title}</h1>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-4xl">${chap.desc}</p>
+                </div>
+
+                <!-- CONTENT FILTER TABS -->
+                <div class="flex items-center gap-2 border-b border-slate-200 mb-8 overflow-x-auto pb-1">
+                    <button onclick="setTab('all')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${state.activeTab === 'all' ? 'bg-navy-800 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}" >
+                        <span>All Resources</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] ${state.activeTab === 'all' ? 'bg-navy-700 text-teal-300' : 'bg-slate-100 text-slate-500'}">${vCount + wCount + tCount}</span>
+                    </button>
+                    <button onclick="setTab('videos')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${state.activeTab === 'videos' ? 'bg-red-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}" >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        <span>Lectures & Videos</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] ${state.activeTab === 'videos' ? 'bg-red-700 text-red-100' : 'bg-slate-100 text-slate-500'}">${vCount}</span>
+                    </button>
+                    <button onclick="setTab('web')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${state.activeTab === 'web' ? 'bg-teal-700 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}" >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>Web Literature</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] ${state.activeTab === 'web' ? 'bg-teal-800 text-teal-100' : 'bg-slate-100 text-slate-500'}">${wCount}</span>
+                    </button>
+                    <button onclick="setTab('tryit')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-2 ${state.activeTab === 'tryit' ? 'bg-amber-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}" >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Try It Yourself!</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] ${state.activeTab === 'tryit' ? 'bg-amber-700 text-amber-100' : 'bg-slate-100 text-slate-500'}">${tCount}</span>
+                    </button>
+                </div>
+
+                <!-- SECTION CONTENT BLOCKS -->
+                <div class="space-y-12">
+                    <!-- VIDEOS SECTION -->
+                    ${(state.activeTab === 'all' || state.activeTab === 'videos') ? `
+                        <section>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                </div>
+                                <h2 class="font-heading font-extrabold text-xl text-slate-900">Curated Video Lectures (${vCount})</h2>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${chap.videos.map(v => `
+                                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                                        <div class="relative aspect-video bg-slate-900 cursor-pointer overflow-hidden" onclick="openVideoModal('${v.id}', '${v.title.replace(/'/g, "\\'")}')">
+                                            <img 
+                                                src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" 
+                                                alt="${v.title}" 
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                            >
+                                            <div class="hidden absolute inset-0 bg-gradient-to-br from-navy-800 to-teal-900 text-white p-4 flex-col justify-center items-center text-center">
+                                                <svg class="w-10 h-10 mb-2 text-teal-400" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                                <span class="text-xs font-bold">${v.title}</span>
+                                            </div>
+                                            <div class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
+                                                <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 flex-1 flex flex-col justify-between">
+                                            <div>
+                                                <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700">${v.channel}</span>
+                                                <h3 class="font-heading font-bold text-sm text-slate-900 line-clamp-2 mt-1">${v.title}</h3>
+                                            </div>
+                                            <button onclick="openVideoModal('${v.id}', '${v.title.replace(/'/g, "\\'")}')" class="mt-4 w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                                <span>Watch Lecture</span>
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    ` : ''}
+
+                    <!-- WEB RESOURCES SECTION -->
+                    ${(state.activeTab === 'all' || state.activeTab === 'web') ? `
+                        <section>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center font-bold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                </div>
+                                <h2 class="font-heading font-extrabold text-xl text-slate-900">Authoritative Web Literature (${wCount})</h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${chap.webResources.map(w => `
+                                    <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200/60 uppercase tracking-wider">
+                                                    Open-Access Literature
+                                                </span>
+                                                <svg class="w-4 h-4 text-slate-400 group-hover:text-teal-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                            </div>
+                                            <h3 class="font-heading font-bold text-base text-slate-900 group-hover:text-teal-800 transition-colors line-clamp-1">${w.title}</h3>
+                                            <p class="text-xs text-slate-600 mt-2 leading-relaxed line-clamp-2">${w.desc}</p>
+                                        </div>
+                                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400 group-hover:text-teal-700">
+                                            <span class="truncate max-w-[240px]">${w.url}</span>
+                                            <span>Visit Site &rarr;</span>
+                                        </div>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </section>
+                    ` : ''}
+
+                    <!-- TRY IT YOURSELF! SECTION -->
+                    ${(state.activeTab === 'all' || state.activeTab === 'tryit') ? `
+                        <section>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <h2 class="font-heading font-extrabold text-xl text-slate-900">Try It Yourself! Simulators & Calculators (${tCount})</h2>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${chap.tryIt.map(t => `
+                                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg hover:border-amber-400 transition-all flex flex-col justify-between group">
+                                        <div>
+                                            <!-- SVG GRAPHIC PREVIEW BANNER -->
+                                            <div class="h-32 bg-slate-50 border-b border-slate-100 p-4 flex items-center justify-center relative overflow-hidden group-hover:bg-amber-50/50 transition-colors">
+                                                ${getSvgIcon(t.svgType)}
+                                                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-white/90 backdrop-blur-xs text-[10px] font-bold text-amber-800 border border-amber-200">
+                                                    Interactive Lab
+                                                </span>
+                                            </div>
+                                            <div class="p-5">
+                                                <h3 class="font-heading font-bold text-base text-slate-900 group-hover:text-amber-900 transition-colors line-clamp-2">${t.title}</h3>
+                                                <p class="text-xs text-slate-600 mt-2 leading-relaxed line-clamp-2">${t.desc}</p>
+                                            </div>
+                                        </div>
+                                        <div class="p-5 pt-0">
+                                            <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-heading font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                                                <span>Launch Simulator</span>
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function setTab(tab) {
+            state.activeTab = tab;
+            renderChapterView();
+        }
+
+        // --------------------------------------------------------------------
+        // VIDEO MODAL HANDLER
+        // --------------------------------------------------------------------
+        function openVideoModal(youtubeId, title) {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('modal-iframe');
+            const titleEl = document.getElementById('modal-video-title');
+
+            titleEl.textContent = title;
+            iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const iframe = document.getElementById('modal-iframe');
+
+            iframe.src = '';
+            modal.classList.add('hidden');
+        }
+
+        // --------------------------------------------------------------------
+        // REAL-TIME SEARCH ENGINE
+        // --------------------------------------------------------------------
+        function handleSearch(query) {
+            const dropdown = document.getElementById('search-dropdown');
+            const q = query.trim().toLowerCase();
+
+            if (q.length < 2) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            let results = [];
+
+            SECTIONS.forEach(sec => {
+                sec.chapters.forEach(chap => {
+                    // Match Chapter Title or Desc
+                    if (chap.title.toLowerCase().includes(q) || chap.desc.toLowerCase().includes(q)) {
+                        results.push({
+                            type: "Chapter",
+                            title: chap.title,
+                            subtitle: sec.title,
+                            secId: sec.id,
+                            chapId: chap.id
+                        });
+                    }
+
+                    // Match Videos
+                    chap.videos.forEach(v => {
+                        if (v.title.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q)) {
+                            results.push({
+                                type: "Video",
+                                title: v.title,
+                                subtitle: `${chap.title} (${v.channel})`,
+                                secId: sec.id,
+                                chapId: chap.id
+                            });
+                        }
+                    });
+
+                    // Match Web Resources
+                    chap.webResources.forEach(w => {
+                        if (w.title.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q)) {
+                            results.push({
+                                type: "Literature",
+                                title: w.title,
+                                subtitle: chap.title,
+                                secId: sec.id,
+                                chapId: chap.id
+                            });
+                        }
+                    });
+
+                    // Match Try It
+                    chap.tryIt.forEach(t => {
+                        if (t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)) {
+                            results.push({
+                                type: "Simulator",
+                                title: t.title,
+                                subtitle: chap.title,
+                                secId: sec.id,
+                                chapId: chap.id
+                            });
+                        }
+                    });
+                });
+            });
+
+            if (results.length === 0) {
+                dropdown.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">No matching resources found for "${query}"</div>`;
+            } else {
+                dropdown.innerHTML = results.slice(0, 10).map(res => `
+                    <button onclick="selectChapter(${res.secId}, ${res.chapId}); document.getElementById('search-dropdown').classList.add('hidden');" class="w-full text-left px-4 py-2.5 hover:bg-teal-50 border-b border-slate-100 last:border-0 transition-colors flex items-center justify-between group">
+                        <div>
+                            <span class="text-xs font-bold text-slate-900 group-hover:text-teal-800 line-clamp-1">${res.title}</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5 line-clamp-1">${res.subtitle}</span>
+                        </div>
+                        <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 group-hover:bg-teal-100 text-slate-600 group-hover:text-teal-800 flex-shrink-0 ml-2">
+                            ${res.type}
+                        </span>
+                    </button>
+                `).join('');
+            }
+
+            dropdown.classList.remove('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('search-dropdown');
+            const searchInput = document.getElementById('global-search');
+            if (dropdown && !dropdown.contains(e.target) && e.target !== searchInput) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
